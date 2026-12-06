@@ -1,6 +1,6 @@
 # learning-media Delta Specification
 
-## Modified Requirements
+## New Requirements
 
 ### Requirement: Lifecycle-stage tags on learning items
 Each counted learning-media item SHALL carry one or more lifecycle-stage tags from a **fixed vocabulary**: `Inception`, `Build`, `Test`, `Ship/Maintain`. Tags SHALL be stored as a `Tags` column in the ledger markdown, comma-separated for multiple tags. The report SHALL render the tags as small chips on the item in the Learning media card. Tags are metadata: they SHALL NOT affect the portfolio-items headline metric. An item MAY have no tags (renders without chips).
