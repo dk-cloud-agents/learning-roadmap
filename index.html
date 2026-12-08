@@ -140,7 +140,21 @@
       .lifecycle { grid-template-columns: 1fr; }
       .flow-arrow { transform: rotate(90deg); }
     }
-</style>
+
+    /* Cutting edge market-demand cards (native details/summary) */
+    .md-card { background: var(--white); border: var(--line); border-radius: 12px; padding: 12px 16px; margin: 0 0 10px; }
+    .md-card details { width: 100%; }
+    .md-card summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--ink); }
+    .md-card summary::-webkit-details-marker { display: none; }
+    .md-card .dot { display: inline-block; width: 14px; height: 14px; min-width: 14px; flex-shrink: 0; border-radius: 50%; }
+    .md-card .name { font-size: 15px; }
+    .md-card .pct { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .md-card .body { padding: 10px 26px 0; border-top: var(--line); }
+    .md-card .build { font-size: 13.5px; color: var(--ink); padding: 8px 0; }
+    .md-card .b-label { font-size: 11px; color: #1aa263; font-weight: 800; }
+    .md-card .detail { font-size: 12px; color: var(--muted); }
+
+  </style>
 </head>
 <body>
   <!-- Fixed header: avatar (Lars real image) + tagline + headline metric — mirrors Hung's report -->
@@ -219,6 +233,20 @@
             <li class="media-item"><span class="ml-top"><span class="hint">2026-12-05</span> <a href="https://www.nngroup.com/articles/design-systems-vs-style-guides/" target="_blank" rel="noopener">UX design continuity for feature extensions — research</a> <span class="pct done">Research (articles + spec)</span><span class="tag">Build</span><span class="tag">Test</span><span class="tag">Ship/Maintain</span></span><span class="why">Grounded the design-guide-first workflow: extend-don't-redesign, five consistency layers, review-questions gate, Figma-vs-code-first comparison → chose spec-docs-first (DESIGN.md-style) + template-copy mockups + continuity audit. Full write-up + all sources: vault note [[UX Design Continuity for Feature Extensions]].</span></li></ul></div>
 <!--/SECTION:learning_media-->
       </div>
+    </section>
+
+    <section style="margin-top:40px">
+      <div class="sec-label">Cutting edge &#8212; the skills the market is moving toward</div>
+      <!--SECTION:market_demand-->
+<div class="md-card"><details><summary><span class="dot" style="background:#1aa263"></span><span class="name">Agentic & orchestration</span><span class="pct">50% of PO postings</span><span class="pct">88% of AI-eng postings</span></summary><div class="body"><div class="build"><span class="b-label">BUILDING:</span> multi-agent orchestration — run the cos build + PO-buddy agents as one coordinated team</div><div class="detail">where you already lead; the build keeps it cutting-edge</div></div></details></div>
+<div class="md-card"><details><summary><span class="dot" style="background:#8a8f8a"></span><span class="name">LLM</span><span class="pct">40% of PO postings</span><span class="pct">62% of AI-eng postings</span></summary><div class="body"><div class="build"><span class="b-label">BUILDING:</span> a prompt-engineering foundation (course), then codify the prompt patterns you already run in SDD specs</div><div class="detail">structuring what you run every day</div></div></details></div>
+<div class="md-card"><details><summary><span class="dot" style="background:#8a8f8a"></span><span class="name">AI evaluation & quality</span><span class="pct">60% of PO postings</span><span class="pct">38% of AI-eng postings</span></summary><div class="body"><div class="build"><span class="b-label">BUILDING:</span> an LLM-eval harness that scores the coach reports — turn your BDD + test-plan gate into model-quality evals</div><div class="detail">the #1 ask right now</div></div></details></div>
+<!--/SECTION:market_demand-->
+      <div style="display:flex;align-items:center;gap:12px;margin-top:14px;padding:13px 16px;border:1px solid #1aa263;border-radius:12px;background:#eef7ee;">
+        <span style="display:inline-block;width:14px;height:14px;min-width:14px;flex-shrink:0;border-radius:50%;background:#1aa263;"></span>
+        <span style="font-weight:800;color:#16a34a;">Cutting edge &#8212; building to stay ahead of what the market asks &#183; re-checked every 4 weeks</span>
+      </div>
+      <p style="color:#a5aba5;font-size:12px;margin:10px 2px 0;">Data-driven: rendered from learning_roadmap.md. Ranking + demand trend: job-market analysis (SCRUM-12, Google Sheet).</p>
     </section>
 
     <section style="margin-top:40px">
