@@ -1,10 +1,7 @@
-# Test Results — scan-criteria
+# Test Results — scan-criteria (SUPERSEDED)
 
-Executed **08.12.26** — publish + repo-raw + headless DOM probe. Real evidence.
+> **Status: SUPERSEDED — NOT APPROVED.** D K rejected the pre-spec build on 08.12.26: the recurring market-scan cron was implemented and run before the spec covered it. The T1–T4 passes recorded below were for that premature build and do **_not_ count** as acceptance.
+>
+> Re-run under the reworked spec (see `test-plan.md`) only after D K approves the spec and the implementation is rebuilt to it. Nothing here is evidence of an approved deliverable.
 
-| # | Test case | Result | Evidence |
-|---|-----------|--------|----------|
-| T1 | Info icon renders | **PASS** | Served `index.html` contains `&#8505;` (ℹ️) in a `.scan-info` `<details>` beside the Cutting edge heading |
-| T2 | Data-driven titles | **PASS** | Served page shows "AI Product Owner; Product Manager AI; Agentic AI Product Owner; …" (from §8); `grep -c "AI Product Owner" learning_roadmap_diagram.html` = **0** (no title text in the template) |
-| T3 | Collapsed by default + expands | **PASS** | Headless probe: `icon=present, open-before=false, open-after=true, titles=true` — collapsed by default, tapping ℹ️ opens the dropdown revealing the scan criteria |
-| T4 | Refresh from source | Mechanism PASS (cron follow-on) | `build_scan_info()` is read-from-source (no template edit); the recurring scan (separate deliverable) drives the §8 line. Interplay verified by the data-driven fixture pattern |
+*Recorded 08.12.26 (superseded): T1 info icon renders — PASS (served page has `&#8505;`); T2 data-driven — PASS (template grep 0); T3 collapsed→expand — PASS (probe); T4 refresh mechanism — PASS (read-from-source fixture).*
