@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job-market readiness — mind map (prototype)</title>
+<style>
+  body{margin:0;background:#1aa263;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .bar{color:#fff;padding:22px 18px;text-align:center;}
+  .bar h1{font-size:22px;font-weight:800;margin:0;}
+  .bar p{font-size:13px;opacity:.85;margin:6px 0 0;}
+  .page{max-width:940px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:28px 26px 48px;}
+  .sec-label{font-size:10px;font-weight:800;color:#8a8f8a;text-transform:uppercase;letter-spacing:1.3px;}
+  .hint{color:#8a8f8a;font-size:12.5px;margin:8px 0 16px;}
+  #hiremap{height:440px;background:#fff;border:1px solid #e6e8e6;border-radius:14px;position:relative;}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Job-market readiness · Lars report (prototype)</h1>
+    <p>Mind map — tap a branch to expand / collapse. Data-driven from the job-market analysis.</p>
+  </div>
+  <div class="page">
+    <div class="sec-label">Job-market readiness — the 3 skills employers ask for</div>
+    <div class="hint">Tap a node with a branch to reveal / hide its next step.</div>
+    <div id="hiremap"></div>
+    <div class="hint" style="margin-top:18px">Status colouring: green = root (the goal), skill nodes carry the % of PO postings that asked for it. This file loads the map from contentless data (JSON) — no skill text is hardcoded in the page markup.</div>
+  </div>
+
+<script src="https://unpkg.com/mind-elixir@4.0.1/dist/MindElixir.iife.js"></script>
+<script id="skill-tree-data" type="application/json">
+{"nodeData":{"topic":"AI-native PO · job-market ready","expanded":true,"children":[
+  {"topic":"AI evaluation & quality — 60% of PO postings","expanded":false,"children":[{"topic":"next: build the LLM-eval harness"}]},
+  {"topic":"Agentic & orchestration — 50% (7/8 eng roles)","expanded":false,"children":[{"topic":"next: multi-agent orchestration (cos + PO-buddy)"}]},
+  {"topic":"LLM — 40% of PO postings","expanded":false,"children":[{"topic":"next: prompt-engineering foundation"}]}
+]}}
+</script>
+<script>
+  (function(){
+    function ensureIds(n, root){ if(n.id===undefined){n.id='n'+(++gid);} if(root){n.root=true;} (n.children||[]).forEach(function(c){ensureIds(c,false);}); return n; }
+    var gid=0;
+    function build(){
+      var dataEl = document.getElementById('skill-tree-data');
+      if(!dataEl) return;
+      var data = JSON.parse(dataEl.textContent);
+      ensureIds(data.nodeData, true);
+      var root = data.nodeData;
+      function paint(n, bg, color, fs, w){
+        n.style = {'background':bg,'color':color,'fontSize':fs,'fontWeight':w};
+        (n.children||[]).forEach(function(c){ paint(c, '#f3f4f3', '#8a8f8a', '12', '500'); });
+      }
+      paint(root, '#1aa263', '#ffffff', '15', '800');
+      root.children.forEach(function(c){ c.expanded=false; paint(c, '#ffffff', '#1f2421', '13', '700'); });
+      var map = new MindElixir({
+        el:'#hiremap',
+        direction: MindElixir.SIDE,
+        draggable:false, editable:false, contextMenu:false, nodeMenu:false,
+        overflow:true
+      });
+      map.init(data);
+      // expand the first branch on load so at least one 'next:' step is visible (demo)
+      setTimeout(function(){ try{ map.expandNode(root.children[0]); }catch(e){} }, 300);
+      return map;
+    }
+    if (typeof MindElixir !== 'undefined') build(); else window.addEventListener('load', function(){ if(typeof MindElixir!=='undefined') build(); });
+  })();
+</script>
+</body>
+</html>
