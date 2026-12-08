@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job-market readiness — roadmap list (prototype)</title>
+<style>
+  body{margin:0;background:#1aa263;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;}
+  .bar{color:#fff;padding:20px 16px;text-align:center;}
+  .bar h1{font-size:21px;font-weight:800;margin:0;}
+  .bar p{font-size:12.5px;opacity:.85;margin:6px 0 0;}
+  .page{max-width:680px;margin:0 auto;background:#fff;border-radius:24px 24px 0 0;padding:26px 20px 44px;}
+  .sec-label{font-size:10px;font-weight:800;color:#8a8f8a;text-transform:uppercase;letter-spacing:1.3px;}
+  .hint{color:#8a8f8a;font-size:12.5px;margin:8px 0 16px;}
+  .roadmap{list-style:none;margin:0;}
+  .roadmap li{margin:0 0 10px;}
+  details{background:#fff;border:1px solid #e6e8e6;border-radius:12px;padding:13px 16px;}
+  details[open]{border-color:#1aa263;}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;font-weight:700;color:#1f2421;}
+  summary::-webkit-details-marker{display:none;}
+  .dot{width:14px;height:14px;border-radius:50%;}
+  .dot.g{background:#1aa263;} .dot.b{background:#8a8f8a;}
+  .step{font-size:15px;}
+  .pct{font-size:12px;color:#8a8f8a;font-weight:600;}
+  .marker{font-size:11px;color:#1aa263;font-weight:800;letter-spacing:.5px;}
+  .sub{font-size:13.5px;color:#1f2421;margin:2px 0;}
+  .sub small{color:#8a8f8a;}
+  .body{padding-left:26px;}
+  .body ul{list-style:none;margin:8px 0 0;}
+  .body li{border-top:1px solid rgba(0,0,0,.05);padding:8px 0;font-size:13.5px;color:#1f2421;}
+  .goal{display:flex;align-items:center;gap:12px;margin-top:16px;padding:13px 16px;border:1px solid #1aa263;border-radius:12px;background:#eef7ee;}
+  .goal span{font-weight:800;color:#16a34a;}
+</style>
+</head>
+<body>
+  <div class="bar">
+    <h1>Job-market readiness · Lars report (prototype)</h1>
+    <p>Vertical roadmap — tap each step to unfold its plan. Works on any phone, no library.</p>
+  </div>
+  <div class="page">
+    <div class="sec-label">Roadmap to hire-ready · the 3 skills employers ask most (n=10 AI-PO postings)</div>
+    <div class="hint">Tap a step to expand it into its plan. Content is data-driven — the publish script renders these blocks from your markdown source.</div>
+
+    <ol class="roadmap">
+      <li>
+        <details>
+          <summary>
+            <span class="dot g"></span>
+            <span class="step">Agentic &amp; orchestration</span>
+            <span class="pct">50% of PO postings · 88% of AI-engineer roles</span>
+            <span class="marker">&#9660; expand</span>
+          </summary>
+          <div class="body">
+            <div class="sub">Your foundation — one concrete step to push it further.</div>
+            <ul>
+              <li><span class="marker">Next:</span> multi-agent orchestration — run the cos build + PO-buddy agents as a coordinated team <small>(the flagship agentic artefact, gates to approval)</small></li>
+            </ul>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="dot b"></span>
+            <span class="step">LLM</span>
+            <span class="pct">40% of PO postings · 62% of AI-engineer roles</span>
+            <span class="marker">&#9660; expand</span>
+          </summary>
+          <div class="body">
+            <div class="sub">You direct agents today — make it structured.</div>
+            <ul>
+              <li><span class="marker">Next:</span> a prompt-engineering foundation <small>(course), then codify the prompt patterns you already run in SDD specs</small></li>
+            </ul>
+          </div>
+        </details>
+      </li>
+      <li>
+        <details>
+          <summary>
+            <span class="dot b"></span>
+            <span class="step">AI evaluation &amp; quality</span>
+            <span class="pct">60% of PO postings — the most-asked PO skill</span>
+            <span class="marker">&#9660; expand</span>
+          </summary>
+          <div class="body">
+            <div class="sub">You have a real test-plan discipline — point it at model output.</div>
+            <ul>
+              <li><span class="marker">Next:</span> an LLM-eval harness that scores the coach reports <small>(turn your BDD + test-plan gate into model-quality evals)</small></li>
+            </ul>
+          </div>
+        </details>
+      </li>
+    </ol>
+
+    <div class="goal"><span class="dot g"></span><span>Goal line — HIRE-READY AI PO</span></div>
+  </div>
+</body>
+</html>
